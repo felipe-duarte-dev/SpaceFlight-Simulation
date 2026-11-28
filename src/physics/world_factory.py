@@ -16,7 +16,7 @@ class WorldFactory:
         if world_config.num_bodies == 3:
 
             if world_config.moon_mass is None or world_config.moon_vx is None:
-                raise ValueError("Moon must have mass greater than 0 and horizontal velocity not equal to none")
+                raise ValueError("Moon must have mass and velocity not equal to none")
             
             moon = WorldFactory._create_moon(world_config.moon_mass, world_config.moon_vx)
             return PhysicsWorld([earth, rocket, moon])
